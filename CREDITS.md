@@ -1,6 +1,6 @@
 # Credits
 
-Every clip, photo, picture, track and sound effect in the seventeen videos, with its license. The three videos cut from footage also credit them at the end; the animated battles and company histories caption their photos on screen.
+Every clip, photo, picture, track and sound effect in the eighteen videos and the four style demos, with its license. The three videos cut from footage also credit them at the end; the animated battles and company histories caption their photos on screen.
 
 ## The Great Pyramid in numbers (`media/giza.mp4`)
 
@@ -351,3 +351,24 @@ The island is drawn from elevation data. Elevation: Terrain Tiles on AWS (Mapzen
 - Streets, buildings and places: © OpenStreetMap contributors (ODbL), https://www.openstreetmap.org/copyright
 - Elevation: Terrain Tiles on AWS (Mapzen), https://registry.opendata.aws/terrain-tiles/ ; SRTM and GMTED2010 data courtesy of the U.S. Geological Survey
 - Land cover: ESA WorldCover 2021 v200, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), https://esa-worldcover.org/
+
+## Style demos (`media/demo-tabletop.mp4`, `media/demo-collage.mp4`, `media/demo-product.mp4`, `media/demo-city.mp4`)
+
+- "Cinematic Crime Suspense" by tyops, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), from https://freesound.org/people/tyops/sounds/440897 (music of `media/demo-tabletop.mp4`, trimmed)
+- "Paper slide" by Kingofgamers_cz, CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), from https://freesound.org/people/Kingofgamers_cz/sounds/352914
+- "thud pint glass beer down on table wood knock door Vows.flac" by kyles, CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), from https://freesound.org/people/kyles/sounds/454222
+- "Permanent Marker Writing" by deleted_user_7146007, CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), from https://freesound.org/people/deleted_user_7146007/sounds/383872
+- "Swipe Whoosh" by qubodup, CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), from https://freesound.org/people/qubodup/sounds/60007
+- "Wrapping Paper Rustle" by Eipeiknip, CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), from https://freesound.org/people/Eipeiknip/sounds/344433
+- "Wood Knock" by Mrguff, CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), from https://freesound.org/people/Mrguff/sounds/369710
+- "Piece Placement.mp3" by el_boss, CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), from https://freesound.org/people/el_boss/sounds/546119
+- "Howitzer Artillery Gun Shot Sound Effect 01" by qubodup, CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), from https://freesound.org/people/qubodup/sounds/161343
+- "Epic_Heroic_Orchestral_Dramatic.mp3" by SoundFlakes, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), from https://freesound.org/people/SoundFlakes/sounds/423499 (music of `media/demo-collage.mp4`, trimmed)
+- "Dramatic Action" by tyops, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), from https://freesound.org/people/tyops/sounds/588709 (music of `media/demo-product.mp4`, trimmed)
+- "Soft UI Button Click" by Jummit, CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), from https://freesound.org/people/Jummit/sounds/528561
+- "Epic Drone Shots 001 by Sascha Ende" by Sascha Ende, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), from https://commons.wikimedia.org/w/index.php?curid=200679461 (music of `media/demo-city.mp4`, trimmed)
+- The ship and the backdrop of the paper collage: "Ortelius - Maris Pacifici 1589" by Abraham Ortelius, public domain, from https://commons.wikimedia.org/wiki/File:Ortelius_-_Maris_Pacifici_1589.jpg
+- Pictures on the desk in the tabletop map, both public domain: "Map of Corregidor 1941", from https://commons.wikimedia.org/wiki/File:Map_of_Corregidor_1941.jpg , and "Jonathan M. Wainwright as a Brigadier General", US Department of Defense, from https://commons.wikimedia.org/wiki/File:Jonathan_M._Wainwright_as_a_Brigadier_General.jpg
+- Elevation in the tabletop map: Terrain Tiles on AWS (Mapzen), https://registry.opendata.aws/terrain-tiles/ ; data courtesy of the U.S. Geological Survey and NOAA
+- Wood textures: Poly Haven, CC0, https://polyhaven.com/
+- Census counts in the city: https://en.wikipedia.org/wiki/Census_in_the_Philippines

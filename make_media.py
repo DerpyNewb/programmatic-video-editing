@@ -51,6 +51,12 @@ ALSO = {  # other cuts of a video, shown in its notes: key: (file, poster time i
     'pal-portrait': (ANIMATION / 'build' / 'pal_portrait_blender_vo.mp4', 12.5),
     'bpi-portrait': (ANIMATION / 'build' / 'bpi_portrait_blender_vo.mp4', 4.0),
 }
+DEMOS = {  # the 10-second style demos: key: (file, poster time in s). No narration, so no marks.
+    'demo-tabletop': (ANIMATION / 'build' / 'style_demo.mp4', 5.6),
+    'demo-collage': (ANIMATION / 'build' / 'demo_collage.mp4', 4.6),
+    'demo-product': (ANIMATION / 'build' / 'demo_product.mp4', 6.2),
+    'demo-city': (ANIMATION / 'build' / 'demo_city.mp4', 7.85),
+}
 CRF = {'sm': 30, 'jollibee': 30, 'sm-portrait': 30, 'jollibee-portrait': 30, 'pal': 30, 'pal-portrait': 30, 'bpi': 30, 'bpi-portrait': 30}  # whole cities in 3D compress poorly; at 24 these passed GitHub's 100 MB file limit
 NUMBERS = {'two': '2', 'five': '5'}  # Whisper spells some numbers out
 
@@ -162,7 +168,7 @@ def main():
         data[key] = {'marks': cut_marks, 'credits': end}
         frames(key, cut_marks, end)
         print(key, len(cut_marks), 'lines:', ' | '.join(' '.join(script.split()[i:i + 3]) for i, _ in cut_marks))
-    for key, (src, poster) in ALSO.items():
+    for key, (src, poster) in {**ALSO, **DEMOS}.items():
         if 'data' not in sys.argv[1:]:
             web(src, poster, key)
     (MEDIA / 'cuts.js').write_text('// Written by make_media.py: [index of the script word a cut lands before, cut time in s]\n'

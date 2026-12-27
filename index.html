@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yohann Mar Gayao, programmatic video editing</title>
-<meta name="description" content="Eighteen narrated explainers made by code: three cut from real, openly licensed footage and fifteen animated in Blender and Unreal Engine, with graphics timed to the narration and no AI video.">
+<meta name="description" content="Eighteen narrated explainers and four 10-second style demos made by code: three explainers cut from real, openly licensed footage and fifteen animated in Blender and Unreal Engine, with graphics timed to the narration and no AI video.">
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -174,6 +174,17 @@ code { font: 0.875rem/1.5 ui-monospace, Consolas, "Cascadia Mono", monospace; co
   .more { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 }
 
+/* the short style demos: no narration, so no storyboard */
+.demos { border-top: 1px solid var(--line); padding: var(--gap) 0; scroll-margin-top: 16px; }
+.demos .meta { color: var(--muted); margin-top: 10px; max-width: 62ch; }
+.demos .grid { display: grid; gap: 40px 32px; margin-top: 28px; }
+.demos article { min-width: 0; scroll-margin-top: 16px; }
+.demos video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; }
+.demos h3 { margin: 14px 0 6px; }
+.demos article p { max-width: 62ch; }
+.demos .credit { color: var(--muted); font-size: .95rem; margin-top: 6px; }
+@media (min-width: 760px) { .demos .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
 /* how they're made */
 .method { background: var(--field); padding: var(--gap) 0; }
 .method .grid { display: grid; gap: 32px; margin-top: 28px; }
@@ -226,9 +237,9 @@ footer p { max-width: 64ch; }
   <div class="wrap">
     <div class="intro">
       <div>
-        <p class="eyebrow">Eighteen narrated explainers</p>
+        <p class="eyebrow">Eighteen narrated explainers and four style demos</p>
         <h1>Programmatic Video Editing</h1>
-        <p class="lede">Code places every cut and graphic on the narrator's words. Fifteen are animated in Blender and Unreal Engine, and three are cut from openly licensed footage. None of the video is AI-generated, and the narrators are Gemini text-to-speech voices.</p>
+        <p class="lede">In the explainers, code places every cut and graphic on the narrator's words. Fifteen are animated in Blender and Unreal Engine, and three are cut from openly licensed footage. None of the video is AI-generated, and the narrators are Gemini text-to-speech voices.</p>
         <p class="who">Yohann Mar Gayao · <a href="mailto:yohanng500@gmail.com?subject=Programmatic%20video%20editing">yohanng500@gmail.com</a> · <a href="https://github.com/DerpyNewb">GitHub</a></p>
       </div>
       <figure class="strip">
@@ -239,11 +250,11 @@ footer p { max-width: 64ch; }
           <a class="fr" href="#manila"><img src="media/frames/manila-3.jpg" alt="" width="240" height="426"><span class="mk"><span class="cut">3</span>0:19</span><span class="tx">Yamashita had not planned to defend Manila, but Admiral Iwabuchi's naval command chose to fight, with about ten thousand troops in the city.</span></a>
           <a class="fr" href="#manila"><img src="media/frames/manila-4.jpg" alt="" width="240" height="426"><span class="mk"><span class="cut">4</span>0:28</span><span class="tx">Falling back over the Pasig, they blew the bridges, and fires from their demolitions swept the districts north of the river.</span></a>
         </div>
-        <figcaption>Each video below comes with a storyboard like this one, showing the picture just after each line of narration starts. Pick a frame to play the video from there.</figcaption>
+        <figcaption>Each explainer below comes with a storyboard like this one, showing the picture just after each line of narration starts. Pick a frame to play the video from there.</figcaption>
       </figure>
     </div>
     <nav class="reels" id="videos" aria-labelledby="videos-title">
-      <div class="reelhead"><h2 id="videos-title">The videos</h2><p>31 minutes in all.</p></div>
+      <div class="reelhead"><h2 id="videos-title">The videos</h2><p>The explainers run 31 minutes in all.</p></div>
       <p class="group" id="reel-wide">16:9</p>
       <ul class="reel wide" aria-labelledby="reel-wide">
         <li><a href="#pal"><span class="im"><img src="media/pal.jpg" alt="" width="1280" height="720"><span class="len">2:30</span></span><span class="name">The history of Philippine Airlines</span><span class="kind">20 lines · 3D in Blender, with a 9:16 cut</span></a></li>
@@ -267,6 +278,13 @@ footer p { max-width: 64ch; }
         <li><a href="#corregidor"><span class="im"><img src="media/corregidor.jpg" alt="" width="1080" height="1920"><span class="len">1:38</span></span><span class="name">The Battle of Corregidor</span><span class="kind">13 lines · layered 2.5D</span></a></li>
         <li><a href="#irisan"><span class="im"><img src="media/irisan.jpg" alt="" width="1080" height="1920"><span class="len">1:42</span></span><span class="name">The Battle of Irisan</span><span class="kind">13 lines · layered 2.5D</span></a></li>
         <li><a href="#bangkusay"><span class="im"><img src="media/bangkusay.jpg" alt="" width="1080" height="1920"><span class="len">1:49</span></span><span class="name">The Battle of Bangkusay Channel</span><span class="kind">15 lines · layered 2.5D</span></a></li>
+      </ul>
+      <p class="group" id="reel-demos">Style demos, 10 seconds each</p>
+      <ul class="reel wide" aria-labelledby="reel-demos">
+        <li><a href="#demo-tabletop"><span class="im"><img src="media/demo-tabletop.jpg" alt="" width="1280" height="720"><span class="len">0:10</span></span><span class="name">Tabletop map</span><span class="kind">Blender · paper, cardboard and wood</span></a></li>
+        <li><a href="#demo-collage"><span class="im"><img src="media/demo-collage.jpg" alt="" width="1280" height="720"><span class="len">0:10</span></span><span class="name">Paper collage</span><span class="kind">Blender · cut paper on a toy stage</span></a></li>
+        <li><a href="#demo-product"><span class="im"><img src="media/demo-product.jpg" alt="" width="1280" height="720"><span class="len">0:10</span></span><span class="name">Exploded product</span><span class="kind">Blender · a product modelled in code</span></a></li>
+        <li><a href="#demo-city"><span class="im"><img src="media/demo-city.jpg" alt="" width="1280" height="720"><span class="len">0:10</span></span><span class="name">Data as a city</span><span class="kind">Blender · a chart built as towers</span></a></li>
       </ul>
     </nav>
   </div>
@@ -1339,6 +1357,51 @@ chip('"the bay of Bancusay"', (bx + 26, by + 34), (w(12, 27) + 2, S11[1]))</code
         </div>
       </div>
       <p class="back"><a href="#videos">Back to all eighteen videos</a></p>
+    </div>
+  </section>
+
+  <section class="demos" id="demos" aria-labelledby="demos-title">
+    <div class="wrap">
+      <h2 id="demos-title">Style demos</h2>
+      <p class="meta">Four looks, 10 seconds each, with music and sound effects instead of narration. Each is one continuous shot, built and rendered in Blender from a Python script. All the music is licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+      <div class="grid">
+        <article id="demo-tabletop" aria-labelledby="demo-tabletop-title">
+          <video controls preload="none" playsinline poster="media/demo-tabletop.jpg" width="1920" height="1080" aria-label="A paper map of Bataan rises into a cardboard model, and wooden blocks move across it">
+            <source src="media/demo-tabletop.mp4" type="video/mp4">
+            <a href="media/demo-tabletop.mp4">Open the video file</a>
+          </video>
+          <h3 id="demo-tabletop-title">Tabletop map</h3>
+          <p>A paper map of Bataan rises into a cardboard model, and wooden blocks move across it.</p>
+          <p class="credit">Music: <a href="https://freesound.org/people/tyops/sounds/440897">"Cinematic Crime Suspense"</a> by tyops, CC BY 4.0, trimmed. Elevation: Terrain Tiles on AWS (Mapzen), with data courtesy of the U.S. Geological Survey and NOAA.</p>
+        </article>
+        <article id="demo-collage" aria-labelledby="demo-collage-title">
+          <video controls preload="none" playsinline poster="media/demo-collage.jpg" width="1920" height="1080" aria-label="A ship cut from an old map sails over paper waves, and the camera pulls back to show a toy theatre">
+            <source src="media/demo-collage.mp4" type="video/mp4">
+            <a href="media/demo-collage.mp4">Open the video file</a>
+          </video>
+          <h3 id="demo-collage-title">Paper collage</h3>
+          <p>Magellan's ship Victoria sails over paper waves, and the camera pulls back to show a toy theatre.</p>
+          <p class="credit">The ship and the backdrop are from <a href="https://commons.wikimedia.org/?curid=2061644">Abraham Ortelius's map of 1589</a>, public domain. Music: <a href="https://freesound.org/people/SoundFlakes/sounds/423499">"Epic_Heroic_Orchestral_Dramatic"</a> by SoundFlakes, CC BY 4.0, trimmed.</p>
+        </article>
+        <article id="demo-product" aria-labelledby="demo-product-title">
+          <video controls preload="none" playsinline poster="media/demo-product.jpg" width="1920" height="1080" aria-label="A wireless speaker comes apart into labelled parts, turns, and closes again">
+            <source src="media/demo-product.mp4" type="video/mp4">
+            <a href="media/demo-product.mp4">Open the video file</a>
+          </video>
+          <h3 id="demo-product-title">Exploded product</h3>
+          <p>A wireless speaker comes apart, shows its labelled parts, and closes again. The product is made up.</p>
+          <p class="credit">Music: <a href="https://freesound.org/people/tyops/sounds/588709">"Dramatic Action"</a> by tyops, CC BY 4.0, trimmed.</p>
+        </article>
+        <article id="demo-city" aria-labelledby="demo-city-title">
+          <video controls preload="none" playsinline poster="media/demo-city.jpg" width="1920" height="1080" aria-label="Seven towers show the Philippine census population growing from 27.1 million in 1960 to 109.0 million in 2020">
+            <source src="media/demo-city.mp4" type="video/mp4">
+            <a href="media/demo-city.mp4">Open the video file</a>
+          </video>
+          <h3 id="demo-city-title">Data as a city</h3>
+          <p>The Philippine population at each census year from 1960 to 2020, with one floor for each million people.</p>
+          <p class="credit">Figures: <a href="https://en.wikipedia.org/wiki/Census_in_the_Philippines">Wikipedia's census table</a>. Music: <a href="https://commons.wikimedia.org/w/index.php?curid=200679461">"Epic Drone Shots 001"</a> by Sascha Ende, CC BY 4.0, trimmed.</p>
+        </article>
+      </div>
     </div>
   </section>
 
