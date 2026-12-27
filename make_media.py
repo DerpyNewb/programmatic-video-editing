@@ -56,6 +56,12 @@ DEMOS = {  # the 10-second style demos: key: (file, poster time in s). No narrat
     'demo-collage': (ANIMATION / 'build' / 'demo_collage.mp4', 4.6),
     'demo-product': (ANIMATION / 'build' / 'demo_product.mp4', 6.2),
     'demo-city': (ANIMATION / 'build' / 'demo_city.mp4', 7.85),
+    'demo-photo': (ANIMATION / 'build' / 'demo_photo.mp4', 7.4),
+    'demo-layers': (ANIMATION / 'build' / 'demo_layers.mp4', 4.4),
+    'demo-maps': (ANIMATION / 'build' / 'demo_maps.mp4', 5.0),
+    'demo-people': (ANIMATION / 'build' / 'demo_people.mp4', 1.2),
+    'demo-flat': (ANIMATION / 'build' / 'demo_flat.mp4', 7.2),
+    'demo-footage': (ANIMATION / 'build' / 'demo_footage.mp4', 5.0),
 }
 CRF = {'sm': 30, 'jollibee': 30, 'sm-portrait': 30, 'jollibee-portrait': 30, 'pal': 30, 'pal-portrait': 30, 'bpi': 30, 'bpi-portrait': 30}  # whole cities in 3D compress poorly; at 24 these passed GitHub's 100 MB file limit
 NUMBERS = {'two': '2', 'five': '5'}  # Whisper spells some numbers out

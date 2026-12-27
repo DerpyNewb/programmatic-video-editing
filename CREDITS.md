@@ -1,6 +1,6 @@
 # Credits
 
-Every clip, photo, picture, track and sound effect in the eighteen videos and the four style demos, with its license. The three videos cut from footage also credit them at the end; the animated battles and company histories caption their photos on screen.
+Every clip, photo, picture, track and sound effect in the eighteen videos and the ten style demos, with its license. The three videos cut from footage also credit them at the end; the animated battles and company histories caption their photos on screen.
 
 ## The Great Pyramid in numbers (`media/giza.mp4`)
 
@@ -297,7 +297,7 @@ The island is drawn from elevation data. Elevation: Terrain Tiles on AWS (Mapzen
 - "Ortigas Skyline sunset.jpg" by Ryomaandres, Public domain, from https://commons.wikimedia.org/wiki/File:Ortigas_Skyline_sunset.jpg
 - "Tony Tan Caktiong & Aquino 2016 (cropped).jpg" by Lauro Montellano Jr./ Malacañang Photo Bureau/PNA, Public domain, from https://commons.wikimedia.org/wiki/File:Tony_Tan_Caktiong_%26_Aquino_2016_(cropped).jpg
 - "Notification Chime" by hykenfreak, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), from https://freesound.org/people/hykenfreak/sounds/202029
-- "citystreet3.wav" by sagetyrtle, CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), from https://freesound.org/people/sagetyrtle/sounds/36734
+- "citystreet3.wav" by sagetyrtle, CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), from https://freesound.org/people/sagetyrtle/sounds/36734 (street sound of `media/demo-people.mp4`)
 - "Hamburg City Traffic Ambience" by Kinoton, CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), from https://freesound.org/people/Kinoton/sounds/352152
 - "Soft UI Button Click" by Jummit, CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), from https://freesound.org/people/Jummit/sounds/528561
 - "Resturant Ambience Tandoori.mp3" by digifishmusic, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), from https://freesound.org/people/digifishmusic/sounds/33392
@@ -352,7 +352,7 @@ The island is drawn from elevation data. Elevation: Terrain Tiles on AWS (Mapzen
 - Elevation: Terrain Tiles on AWS (Mapzen), https://registry.opendata.aws/terrain-tiles/ ; SRTM and GMTED2010 data courtesy of the U.S. Geological Survey
 - Land cover: ESA WorldCover 2021 v200, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), https://esa-worldcover.org/
 
-## Style demos (`media/demo-tabletop.mp4`, `media/demo-collage.mp4`, `media/demo-product.mp4`, `media/demo-city.mp4`)
+## Style demos (`media/demo-*.mp4`)
 
 - "Cinematic Crime Suspense" by tyops, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), from https://freesound.org/people/tyops/sounds/440897 (music of `media/demo-tabletop.mp4`, trimmed)
 - "Paper slide" by Kingofgamers_cz, CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), from https://freesound.org/people/Kingofgamers_cz/sounds/352914
@@ -367,6 +367,14 @@ The island is drawn from elevation data. Elevation: Terrain Tiles on AWS (Mapzen
 - "Dramatic Action" by tyops, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), from https://freesound.org/people/tyops/sounds/588709 (music of `media/demo-product.mp4`, trimmed)
 - "Soft UI Button Click" by Jummit, CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), from https://freesound.org/people/Jummit/sounds/528561
 - "Epic Drone Shots 001 by Sascha Ende" by Sascha Ende, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), from https://commons.wikimedia.org/w/index.php?curid=200679461 (music of `media/demo-city.mp4`, trimmed)
+- "Ambient Piano Music #4" by benpm, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), from https://freesound.org/people/benpm/sounds/320603 (music of `media/demo-people.mp4`, trimmed)
+- "Where is the enemy?!" by code_box, CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), from https://freesound.org/people/code_box/sounds/521374 (music of `media/demo-flat.mp4`, trimmed)
+- "Cinematic Documentary Ambient" by UNIVERSFIELD, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), from https://freesound.org/people/UNIVERSFIELD/sounds/711635 (music of `media/demo-footage.mp4`, trimmed)
+- The photo in `media/demo-photo.mp4`: "Jollibee in Intramuros (2026-01-15)" by Wide Awake!, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), levelled and cropped, from https://commons.wikimedia.org/wiki/File:Jollibee_in_Intramuros_(2026-01-15).jpg
+- `media/demo-photo.mp4` uses the music of `media/demo-collage.mp4`, `media/demo-layers.mp4` that of `media/demo-city.mp4`, and `media/demo-maps.mp4` that of `media/demo-product.mp4`
+- The pictures and maps in `demo-layers`, `demo-maps`, `demo-people`, `demo-flat` and `demo-footage` are the ones credited above for Irisan, Bangkusay Channel, Corregidor, Leyte, Bataan, Manila, BPI, Mactan and the Great Pyramid
+- "citystreet3.wav" by sagetyrtle, CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), from https://freesound.org/people/sagetyrtle/sounds/36734 (street sound of `media/demo-people.mp4`)
+- The TV and the phone on the page are drawn with three.js r187 (MIT, https://threejs.org), bundled in `media/stage.js`
 - The ship and the backdrop of the paper collage: "Ortelius - Maris Pacifici 1589" by Abraham Ortelius, public domain, from https://commons.wikimedia.org/wiki/File:Ortelius_-_Maris_Pacifici_1589.jpg
 - Pictures on the desk in the tabletop map, both public domain: "Map of Corregidor 1941", from https://commons.wikimedia.org/wiki/File:Map_of_Corregidor_1941.jpg , and "Jonathan M. Wainwright as a Brigadier General", US Department of Defense, from https://commons.wikimedia.org/wiki/File:Jonathan_M._Wainwright_as_a_Brigadier_General.jpg
 - Elevation in the tabletop map: Terrain Tiles on AWS (Mapzen), https://registry.opendata.aws/terrain-tiles/ ; data courtesy of the U.S. Geological Survey and NOAA

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yohann Mar Gayao, programmatic video editing</title>
-<meta name="description" content="Eighteen narrated explainers and four 10-second style demos made by code: three explainers cut from real, openly licensed footage and fifteen animated in Blender and Unreal Engine, with graphics timed to the narration and no AI video.">
+<meta name="description" content="Eighteen narrated explainers and ten 10-second style demos made by code: three explainers cut from real, openly licensed footage and fifteen animated in Blender and Unreal Engine, with graphics timed to the narration and no AI video.">
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -77,7 +77,8 @@ a:hover { text-decoration-thickness: 2px; }
   .intro { grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: 56px; }
   .strip { transform: rotate(-0.6deg); }
 }
-.reels { margin-top: clamp(56px, 8vw, 96px); }
+.list { border-top: 1px solid var(--line); padding: var(--gap) 0; }
+.reels { scroll-margin-top: 16px; }
 .reelhead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; }
 .reelhead h2 { font-size: clamp(2rem, 4vw, 3rem); }
 .reelhead p { color: var(--muted); }
@@ -177,6 +178,33 @@ code { font: 0.875rem/1.5 ui-monospace, Consolas, "Cascadia Mono", monospace; co
 /* the short style demos: no narration, so no storyboard */
 .demos { border-top: 1px solid var(--line); padding: var(--gap) 0; scroll-margin-top: 16px; }
 .demos .meta { color: var(--muted); margin-top: 10px; max-width: 62ch; }
+.demos .meta a { color: var(--text); }
+.stage { margin-top: 28px; }
+.view { position: relative; background: #101113; border-radius: 8px; overflow: hidden; }
+.view canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; }
+.plain { display: grid; grid-template-columns: minmax(0, 256fr) minmax(0, 81fr); gap: 16px; padding: 16px; }
+.demos .plain video.tall { aspect-ratio: 9 / 16; }
+.stage.live .view { aspect-ratio: 2 / 1; max-height: 80dvh; width: 100%; }
+.stage.live .plain { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+.sides { position: absolute; left: 12px; bottom: 12px; display: flex; gap: 6px; }
+.stage button { font: inherit; color: inherit; cursor: pointer; }
+.key { min-height: 44px; padding: 0 16px; background: rgba(24, 25, 27, .82); border: 1px solid var(--line); border-radius: 6px; font-size: .95rem; font-weight: 600; }
+.key:hover { border-color: var(--text); }
+.key[aria-pressed="true"] { background: var(--paper); color: var(--paper-ink); border-color: var(--paper); }
+.decks { display: grid; gap: 28px 40px; margin-top: 18px; }
+.deck { min-width: 0; }
+.bar { display: grid; gap: 10px; }
+.playing { color: var(--muted); }
+.playing b { color: var(--text); font-weight: 700; }
+.keys { display: flex; flex-wrap: wrap; gap: 6px; }
+.tray { display: flex; gap: 8px; margin-top: 12px; padding: 4px 4px 12px; overflow-x: auto; overscroll-behavior-x: contain; }
+.tray button { flex: none; padding: 0; border: 0; border-radius: 6px; background: #000; overflow: hidden; }
+.tray img { display: block; height: 96px; width: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.tray.tall img { aspect-ratio: 9 / 16; }
+.tray button:hover { box-shadow: 0 0 0 2px var(--muted); }
+.tray button[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--pencil-light); }
+@media (max-width: 699px) { .stage.live .view { aspect-ratio: 1 / 1; } .stage.live .view.up { aspect-ratio: 3 / 4; } }
+@media (min-width: 1000px) { .decks { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); } }
 .demos .grid { display: grid; gap: 40px 32px; margin-top: 28px; }
 .demos article { min-width: 0; scroll-margin-top: 16px; }
 .demos video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; }
@@ -231,13 +259,13 @@ footer p { max-width: 64ch; }
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
-<a class="skip" href="#pal">Skip to the videos</a>
+<a class="skip" href="#demos">Skip to the videos</a>
 
 <header class="hero">
   <div class="wrap">
     <div class="intro">
       <div>
-        <p class="eyebrow">Eighteen narrated explainers and four style demos</p>
+        <p class="eyebrow">Eighteen narrated explainers and ten style demos</p>
         <h1>Programmatic Video Editing</h1>
         <p class="lede">In the explainers, code places every cut and graphic on the narrator's words. Fifteen are animated in Blender and Unreal Engine, and three are cut from openly licensed footage. None of the video is AI-generated, and the narrators are Gemini text-to-speech voices.</p>
         <p class="who">Yohann Mar Gayao · <a href="mailto:yohanng500@gmail.com?subject=Programmatic%20video%20editing">yohanng500@gmail.com</a> · <a href="https://github.com/DerpyNewb">GitHub</a></p>
@@ -253,6 +281,119 @@ footer p { max-width: 64ch; }
         <figcaption>Each explainer below comes with a storyboard like this one, showing the picture just after each line of narration starts. Pick a frame to play the video from there.</figcaption>
       </figure>
     </div>
+  </div>
+</header>
+
+<main>
+  <section class="demos" id="demos" aria-labelledby="demos-title">
+    <div class="wrap">
+      <h2 id="demos-title">Style demos</h2>
+      <p class="meta">Ten looks, 10 seconds each, with music instead of narration. The first five were made as demos, and the other five are cut from the explainers further down. All of them play on the TV here, and the phone plays the vertical videos. <a href="#videos">Go to the eighteen explainers</a></p>
+      <div class="stage" id="stage">
+        <div class="view">
+          <div class="plain">
+            <video id="on-tv" controls muted preload="none" playsinline poster="media/demo-tabletop.jpg" width="1920" height="1080" aria-label="The video on the TV" src="media/demo-tabletop.mp4"></video>
+            <video id="on-phone" class="tall" controls muted preload="none" playsinline poster="media/bangkusay.jpg" width="1080" height="1920" aria-label="The video on the phone" src="media/bangkusay.mp4"></video>
+          </div>
+        </div>
+      </div>
+      <div class="grid">
+        <article id="demo-tabletop" aria-labelledby="demo-tabletop-title">
+          <video controls preload="none" playsinline poster="media/demo-tabletop.jpg" width="1920" height="1080" aria-label="A paper map of Bataan rises into a cardboard model, and wooden blocks move across it">
+            <source src="media/demo-tabletop.mp4" type="video/mp4">
+            <a href="media/demo-tabletop.mp4">Open the video file</a>
+          </video>
+          <h3 id="demo-tabletop-title">Tabletop map</h3>
+          <p>A paper map of Bataan rises into a cardboard model, and wooden blocks move across it.</p>
+          <p class="credit">Music: <a href="https://freesound.org/people/tyops/sounds/440897">"Cinematic Crime Suspense"</a> by tyops, CC BY 4.0, trimmed. Elevation: Terrain Tiles on AWS (Mapzen), with data courtesy of the U.S. Geological Survey and NOAA.</p>
+        </article>
+        <article id="demo-collage" aria-labelledby="demo-collage-title">
+          <video controls preload="none" playsinline poster="media/demo-collage.jpg" width="1920" height="1080" aria-label="A ship cut from an old map sails over paper waves, and the camera pulls back to show a toy theatre">
+            <source src="media/demo-collage.mp4" type="video/mp4">
+            <a href="media/demo-collage.mp4">Open the video file</a>
+          </video>
+          <h3 id="demo-collage-title">Paper collage</h3>
+          <p>Magellan's ship Victoria sails over paper waves, and the camera pulls back to show a toy theatre.</p>
+          <p class="credit">The ship and the backdrop are from <a href="https://commons.wikimedia.org/?curid=2061644">Abraham Ortelius's map of 1589</a>, public domain. Music: <a href="https://freesound.org/people/SoundFlakes/sounds/423499">"Epic_Heroic_Orchestral_Dramatic"</a> by SoundFlakes, CC BY 4.0, trimmed.</p>
+        </article>
+        <article id="demo-product" aria-labelledby="demo-product-title">
+          <video controls preload="none" playsinline poster="media/demo-product.jpg" width="1920" height="1080" aria-label="A wireless speaker comes apart into labelled parts, turns, and closes again">
+            <source src="media/demo-product.mp4" type="video/mp4">
+            <a href="media/demo-product.mp4">Open the video file</a>
+          </video>
+          <h3 id="demo-product-title">Exploded product</h3>
+          <p>A wireless speaker comes apart, shows its labelled parts, and closes again. The product is made up.</p>
+          <p class="credit">Music: <a href="https://freesound.org/people/tyops/sounds/588709">"Dramatic Action"</a> by tyops, CC BY 4.0, trimmed.</p>
+        </article>
+        <article id="demo-city" aria-labelledby="demo-city-title">
+          <video controls preload="none" playsinline poster="media/demo-city.jpg" width="1920" height="1080" aria-label="Seven towers show the Philippine census population growing from 27.1 million in 1960 to 109.0 million in 2020">
+            <source src="media/demo-city.mp4" type="video/mp4">
+            <a href="media/demo-city.mp4">Open the video file</a>
+          </video>
+          <h3 id="demo-city-title">Data as a city</h3>
+          <p>The Philippine population at each census year from 1960 to 2020, with one floor for each million people.</p>
+          <p class="credit">Figures: <a href="https://en.wikipedia.org/wiki/Census_in_the_Philippines">Wikipedia's census table</a>. Music: <a href="https://commons.wikimedia.org/w/index.php?curid=200679461">"Epic Drone Shots 001"</a> by Sascha Ende, CC BY 4.0, trimmed.</p>
+        </article>
+        <article id="demo-photo" aria-labelledby="demo-photo-title">
+          <video controls preload="none" playsinline poster="media/demo-photo.jpg" width="1920" height="1080" aria-label="A printed photo of a Jollibee opens into a 3D model of the same building, and the lights come on as evening falls">
+            <source src="media/demo-photo.mp4" type="video/mp4">
+            <a href="media/demo-photo.mp4">Open the video file</a>
+          </video>
+          <h3 id="demo-photo-title">Photo into 3D</h3>
+          <p>A printed photo of a Jollibee in Intramuros opens into a 3D model, and day turns to evening.</p>
+          <p class="credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Jollibee_in_Intramuros_(2026-01-15).jpg">Jollibee in Intramuros</a> by Wide Awake!, CC BY 4.0, levelled and cropped. Music: <a href="https://freesound.org/people/SoundFlakes/sounds/423499">"Epic_Heroic_Orchestral_Dramatic"</a> by SoundFlakes, CC BY 4.0, trimmed.</p>
+        </article>
+        <article id="demo-layers" aria-labelledby="demo-layers-title">
+          <video controls preload="none" playsinline poster="media/demo-layers.jpg" width="1920" height="1080" aria-label="Three vertical videos side by side: a sunset over mountains, boats on a bay, and an island map, each drawn in layers">
+            <source src="media/demo-layers.mp4" type="video/mp4">
+            <a href="media/demo-layers.mp4">Open the video file</a>
+          </video>
+          <h3 id="demo-layers-title">Layered 2.5D</h3>
+          <p>Flat pictures stand at different depths while the camera drifts past them. Three vertical battles play side by side.</p>
+          <p class="credit">From <a href="#irisan">Irisan</a>, <a href="#bangkusay">Bangkusay Channel</a> and <a href="#corregidor">Corregidor</a>. Music: <a href="https://commons.wikimedia.org/w/index.php?curid=200679461">"Epic Drone Shots 001"</a> by Sascha Ende, CC BY 4.0, trimmed.</p>
+        </article>
+        <article id="demo-maps" aria-labelledby="demo-maps-title">
+          <video controls preload="none" playsinline poster="media/demo-maps.jpg" width="1920" height="1080" aria-label="Three vertical videos side by side: the coast of Leyte, the volcanoes of Bataan, and the walled city of Manila, each in 3D">
+            <source src="media/demo-maps.mp4" type="video/mp4">
+            <a href="media/demo-maps.mp4">Open the video file</a>
+          </video>
+          <h3 id="demo-maps-title">3D battle maps</h3>
+          <p>Fronts, routes and units move over real terrain and real city streets.</p>
+          <p class="credit">From <a href="#leyte">Leyte</a>, <a href="#bataan">Bataan</a> and <a href="#manila">Manila</a>. Music: <a href="https://freesound.org/people/tyops/sounds/588709">"Dramatic Action"</a> by tyops, CC BY 4.0, trimmed.</p>
+        </article>
+        <article id="demo-people" aria-labelledby="demo-people-title">
+          <video controls preload="none" playsinline poster="media/demo-people.jpg" width="1920" height="1080" aria-label="Low-poly people in a street and a bank in 1852, a plaza in 1912, and a street in Makati today">
+            <source src="media/demo-people.mp4" type="video/mp4">
+            <a href="media/demo-people.mp4">Open the video file</a>
+          </video>
+          <h3 id="demo-people-title">Low-poly people</h3>
+          <p>People built in code walk through Manila in 1852 and 1912, and through Makati today.</p>
+          <p class="credit">From <a href="#bpi">the history of BPI</a>. Music: <a href="https://freesound.org/people/benpm/sounds/320603">"Ambient Piano Music #4"</a> by benpm, CC BY 4.0, trimmed.</p>
+        </article>
+        <article id="demo-flat" aria-labelledby="demo-flat-title">
+          <video controls preload="none" playsinline poster="media/demo-flat.jpg" width="1920" height="1080" aria-label="A timeline of Magellan's voyage, then a diagram of the landing at Mactan with one dot for every ten men">
+            <source src="media/demo-flat.mp4" type="video/mp4">
+            <a href="media/demo-flat.mp4">Open the video file</a>
+          </video>
+          <h3 id="demo-flat-title">Flat infographic</h3>
+          <p>Dates, dots and old pictures explain a battle without any scenery.</p>
+          <p class="credit">From <a href="#mactan">the Battle of Mactan</a>. Music: <a href="https://freesound.org/people/code_box/sounds/521374">"Where is the enemy?!"</a> by code_box, CC0, trimmed.</p>
+        </article>
+        <article id="demo-footage" aria-labelledby="demo-footage-title">
+          <video controls preload="none" playsinline poster="media/demo-footage.jpg" width="1920" height="1080" aria-label="Clips of the pyramids at Giza with large numbers on screen: for more than 3,700 years, nobody built anything taller">
+            <source src="media/demo-footage.mp4" type="video/mp4">
+            <a href="media/demo-footage.mp4">Open the video file</a>
+          </video>
+          <h3 id="demo-footage-title">Real footage with graphics</h3>
+          <p>Openly licensed clips and photos, with numbers that land on the cuts.</p>
+          <p class="credit">From <a href="#giza">the Great Pyramid in numbers</a>. Music: <a href="https://freesound.org/people/UNIVERSFIELD/sounds/711635">"Cinematic Documentary Ambient"</a> by UNIVERSFIELD, CC BY 4.0, trimmed.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="list">
+    <div class="wrap">
     <nav class="reels" id="videos" aria-labelledby="videos-title">
       <div class="reelhead"><h2 id="videos-title">The videos</h2><p>The explainers run 31 minutes in all.</p></div>
       <p class="group" id="reel-wide">16:9</p>
@@ -279,18 +420,10 @@ footer p { max-width: 64ch; }
         <li><a href="#irisan"><span class="im"><img src="media/irisan.jpg" alt="" width="1080" height="1920"><span class="len">1:42</span></span><span class="name">The Battle of Irisan</span><span class="kind">13 lines · layered 2.5D</span></a></li>
         <li><a href="#bangkusay"><span class="im"><img src="media/bangkusay.jpg" alt="" width="1080" height="1920"><span class="len">1:49</span></span><span class="name">The Battle of Bangkusay Channel</span><span class="kind">15 lines · layered 2.5D</span></a></li>
       </ul>
-      <p class="group" id="reel-demos">Style demos, 10 seconds each</p>
-      <ul class="reel wide" aria-labelledby="reel-demos">
-        <li><a href="#demo-tabletop"><span class="im"><img src="media/demo-tabletop.jpg" alt="" width="1280" height="720"><span class="len">0:10</span></span><span class="name">Tabletop map</span><span class="kind">Blender · paper, cardboard and wood</span></a></li>
-        <li><a href="#demo-collage"><span class="im"><img src="media/demo-collage.jpg" alt="" width="1280" height="720"><span class="len">0:10</span></span><span class="name">Paper collage</span><span class="kind">Blender · cut paper on a toy stage</span></a></li>
-        <li><a href="#demo-product"><span class="im"><img src="media/demo-product.jpg" alt="" width="1280" height="720"><span class="len">0:10</span></span><span class="name">Exploded product</span><span class="kind">Blender · a product modelled in code</span></a></li>
-        <li><a href="#demo-city"><span class="im"><img src="media/demo-city.jpg" alt="" width="1280" height="720"><span class="len">0:10</span></span><span class="name">Data as a city</span><span class="kind">Blender · a chart built as towers</span></a></li>
-      </ul>
     </nav>
-  </div>
-</header>
+    </div>
+  </section>
 
-<main>
   <section class="sheet" id="pal" aria-labelledby="pal-title">
     <div class="wrap">
       <h2 id="pal-title">The history of Philippine Airlines</h2>
@@ -1360,51 +1493,6 @@ chip('"the bay of Bancusay"', (bx + 26, by + 34), (w(12, 27) + 2, S11[1]))</code
     </div>
   </section>
 
-  <section class="demos" id="demos" aria-labelledby="demos-title">
-    <div class="wrap">
-      <h2 id="demos-title">Style demos</h2>
-      <p class="meta">Four looks, 10 seconds each, with music and sound effects instead of narration. Each is one continuous shot, built and rendered in Blender from a Python script. All the music is licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
-      <div class="grid">
-        <article id="demo-tabletop" aria-labelledby="demo-tabletop-title">
-          <video controls preload="none" playsinline poster="media/demo-tabletop.jpg" width="1920" height="1080" aria-label="A paper map of Bataan rises into a cardboard model, and wooden blocks move across it">
-            <source src="media/demo-tabletop.mp4" type="video/mp4">
-            <a href="media/demo-tabletop.mp4">Open the video file</a>
-          </video>
-          <h3 id="demo-tabletop-title">Tabletop map</h3>
-          <p>A paper map of Bataan rises into a cardboard model, and wooden blocks move across it.</p>
-          <p class="credit">Music: <a href="https://freesound.org/people/tyops/sounds/440897">"Cinematic Crime Suspense"</a> by tyops, CC BY 4.0, trimmed. Elevation: Terrain Tiles on AWS (Mapzen), with data courtesy of the U.S. Geological Survey and NOAA.</p>
-        </article>
-        <article id="demo-collage" aria-labelledby="demo-collage-title">
-          <video controls preload="none" playsinline poster="media/demo-collage.jpg" width="1920" height="1080" aria-label="A ship cut from an old map sails over paper waves, and the camera pulls back to show a toy theatre">
-            <source src="media/demo-collage.mp4" type="video/mp4">
-            <a href="media/demo-collage.mp4">Open the video file</a>
-          </video>
-          <h3 id="demo-collage-title">Paper collage</h3>
-          <p>Magellan's ship Victoria sails over paper waves, and the camera pulls back to show a toy theatre.</p>
-          <p class="credit">The ship and the backdrop are from <a href="https://commons.wikimedia.org/?curid=2061644">Abraham Ortelius's map of 1589</a>, public domain. Music: <a href="https://freesound.org/people/SoundFlakes/sounds/423499">"Epic_Heroic_Orchestral_Dramatic"</a> by SoundFlakes, CC BY 4.0, trimmed.</p>
-        </article>
-        <article id="demo-product" aria-labelledby="demo-product-title">
-          <video controls preload="none" playsinline poster="media/demo-product.jpg" width="1920" height="1080" aria-label="A wireless speaker comes apart into labelled parts, turns, and closes again">
-            <source src="media/demo-product.mp4" type="video/mp4">
-            <a href="media/demo-product.mp4">Open the video file</a>
-          </video>
-          <h3 id="demo-product-title">Exploded product</h3>
-          <p>A wireless speaker comes apart, shows its labelled parts, and closes again. The product is made up.</p>
-          <p class="credit">Music: <a href="https://freesound.org/people/tyops/sounds/588709">"Dramatic Action"</a> by tyops, CC BY 4.0, trimmed.</p>
-        </article>
-        <article id="demo-city" aria-labelledby="demo-city-title">
-          <video controls preload="none" playsinline poster="media/demo-city.jpg" width="1920" height="1080" aria-label="Seven towers show the Philippine census population growing from 27.1 million in 1960 to 109.0 million in 2020">
-            <source src="media/demo-city.mp4" type="video/mp4">
-            <a href="media/demo-city.mp4">Open the video file</a>
-          </video>
-          <h3 id="demo-city-title">Data as a city</h3>
-          <p>The Philippine population at each census year from 1960 to 2020, with one floor for each million people.</p>
-          <p class="credit">Figures: <a href="https://en.wikipedia.org/wiki/Census_in_the_Philippines">Wikipedia's census table</a>. Music: <a href="https://commons.wikimedia.org/w/index.php?curid=200679461">"Epic Drone Shots 001"</a> by Sascha Ende, CC BY 4.0, trimmed.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
   <section class="method" id="method" aria-labelledby="method-title">
     <div class="wrap">
       <h2 id="method-title">How each video is made</h2>
@@ -1554,10 +1642,139 @@ for (const sheet of document.querySelectorAll('.sheet')) {
   for (const event of ['timeupdate', 'seeked', 'play']) video.addEventListener(event, follow);
 }
 
-// One narrator at a time: starting a video pauses the others.
+// The TV and the phone. The two players work as they are; media/stage.js (built from stage.src.js) turns them into a 3D scene
+// when the browser can, and the trays under them pick what plays.
+const stage = document.querySelector('#stage');
+const screens = { tv: document.querySelector('#on-tv'), phone: document.querySelector('#on-phone') };
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const linked = sel => [...document.querySelectorAll(sel)].map(a => ({
+  name: a.querySelector('.name').textContent, src: `media/${a.hash.slice(1)}.mp4`, poster: a.querySelector('img').getAttribute('src') }));
+const lists = {
+  tv: [...document.querySelectorAll('.demos article')].map(a => ({
+    name: a.querySelector('h3').textContent, src: a.querySelector('source').getAttribute('src'), poster: a.querySelector('video').getAttribute('poster') })).concat(linked('.reel.wide a')),
+  phone: linked('.reel.tall a').concat([...document.querySelectorAll('.sheet .notes video.tall[poster*="-portrait"]')].map(v => ({
+    name: `${v.closest('.sheet').querySelector('h2').textContent}, the 9:16 cut`, src: v.querySelector('source').getAttribute('src'), poster: v.getAttribute('poster') }))),
+};
+lists.phone.sort((a, b) => (b.src === screens.phone.getAttribute('src')) - (a.src === screens.phone.getAttribute('src')));
+const at = { tv: 0, phone: 0 };
+const decks = {};
+let scene3d = null;
+const other = which => which === 'tv' ? 'phone' : 'tv';
+const start = which => screens[which].play().catch(() => {});
+const toggle = which => screens[which].paused ? start(which) : screens[which].pause();
+
+function pick(which, i, play = true) {
+  const list = lists[which], n = at[which] = (i + list.length) % list.length, v = screens[which];
+  v.poster = list[n].poster;
+  v.src = list[n].src;
+  scene3d?.screens[which].poster(list[n].poster);
+  decks[which].now.textContent = list[n].name;
+  decks[which].picks.forEach((b, k) => b.setAttribute('aria-pressed', k === n));
+  const tray = decks[which].picks[n].parentElement, left = decks[which].picks[n].offsetLeft - tray.offsetLeft;
+  if (left < tray.scrollLeft || left + decks[which].picks[n].offsetWidth > tray.scrollLeft + tray.clientWidth) tray.scrollTo({ left: left - 40, behavior: still ? 'auto' : 'smooth' });
+  if (play) start(which);
+}
+
+const row = document.createElement('div');
+row.className = 'decks';
+for (const which of ['tv', 'phone']) {
+  const v = screens[which], deck = document.createElement('div');
+  deck.className = 'deck';
+  deck.setAttribute('role', 'group');
+  deck.setAttribute('aria-label', which === 'tv' ? 'TV' : 'Phone');
+  deck.innerHTML = `<div class="bar"><p class="playing">On the ${which === 'tv' ? 'TV' : 'phone'}: <b></b></p><div class="keys"><button type="button" class="key">Play</button><button type="button" class="key">Turn sound on</button><button type="button" class="key">Full screen</button></div></div><div class="tray${which === 'phone' ? ' tall' : ''}"></div>`;
+  const [play, sound, full] = deck.querySelectorAll('.key');
+  const picks = lists[which].map((item, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.title = item.name;
+    b.innerHTML = `<img src="${item.poster}" alt="" loading="lazy">`;
+    b.setAttribute('aria-label', `Play ${item.name} on the ${which === 'tv' ? 'TV' : 'phone'}`);
+    b.setAttribute('aria-pressed', i === at[which]);
+    b.addEventListener('click', () => { look(which); pick(which, i); });
+    deck.querySelector('.tray').append(b);
+    return b;
+  });
+  decks[which] = { now: deck.querySelector('b'), picks };
+  decks[which].now.textContent = lists[which][at[which]].name;
+  play.addEventListener('click', () => toggle(which));
+  sound.addEventListener('click', () => { v.muted = !v.muted; if (!v.muted) { screens[other(which)].muted = true; start(which); } });
+  full.addEventListener('click', () => {
+    if (v.requestFullscreen) v.requestFullscreen().catch(() => {}); else v.webkitEnterFullscreen?.();
+    start(which);
+  });
+  for (const event of ['play', 'pause', 'emptied']) v.addEventListener(event, () => { play.textContent = v.paused ? 'Play' : 'Pause'; });
+  v.addEventListener('volumechange', () => { sound.textContent = v.muted ? 'Turn sound on' : 'Turn sound off'; });
+  v.addEventListener('ended', () => pick(which, at[which] + 1));
+  row.append(deck);
+}
+stage.append(row);
+
+let sides = [];
+function look(which) {
+  if (!scene3d || (which !== 'both' && scene3d.focus === 'both' && !scene3d.narrow)) return;
+  aim(which);
+}
+function aim(which) {
+  scene3d.look(which);
+  stage.querySelector('.view').classList.toggle('up', which === 'phone');
+  sides.forEach(b => b.setAttribute('aria-pressed', b.dataset.side === which));
+  if (scene3d.narrow && !screens[other(which)].paused) { screens[other(which)].pause(); start(which); }
+}
+function mount() {
+  try {
+    scene3d = VideoStage.mountStage({ host: stage.querySelector('.view'), tv: screens.tv, phone: screens.phone, still,
+      onPick: which => { if (scene3d.focus === which) return toggle(which); aim(which); start(which); } });
+  } catch (error) { return console.warn('The 3D stage did not start, so the plain players stay.', error); }
+  stage.classList.add('live');
+  for (const v of Object.values(screens)) { v.controls = false; v.tabIndex = -1; }
+  document.addEventListener('fullscreenchange', () => { for (const v of Object.values(screens)) v.controls = document.fullscreenElement === v; });
+  scene3d.canvas.addEventListener('webglcontextlost', () => { stage.classList.remove('live'); for (const v of Object.values(screens)) { v.controls = true; v.tabIndex = 0; } });
+  for (const which of ['tv', 'phone']) scene3d.screens[which].poster(lists[which][at[which]].poster);
+  const bar = document.createElement('div');
+  bar.className = 'sides';
+  bar.setAttribute('role', 'group');
+  bar.setAttribute('aria-label', 'Camera');
+  sides = (scene3d.narrow ? ['tv', 'phone'] : ['both', 'tv', 'phone']).map(side => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'key';
+    b.dataset.side = side;
+    b.textContent = { both: 'Both', tv: 'TV', phone: 'Phone' }[side];
+    b.setAttribute('aria-pressed', side === scene3d.focus);
+    b.addEventListener('click', () => aim(side));
+    bar.append(b);
+    return b;
+  });
+  stage.querySelector('.view').append(bar);
+  const calm = still || navigator.connection?.saveData;
+  let resume = calm ? [] : scene3d.narrow ? ['tv'] : ['tv', 'phone'], seen = false;
+  new IntersectionObserver(([e]) => {
+    scene3d.run(e.isIntersecting);
+    if (e.isIntersecting) resume.forEach(start);
+    else if (seen) { resume = Object.keys(screens).filter(k => !screens[k].paused); resume.forEach(k => screens[k].pause()); }
+    seen = e.isIntersecting;
+  }, { threshold: 0.15 }).observe(stage.querySelector('.view'));
+}
+if ('IntersectionObserver' in window && location.protocol !== 'file:' && document.createElement('canvas').getContext('webgl2')) {
+  new IntersectionObserver((entries, self) => {
+    if (!entries.some(e => e.isIntersecting)) return;
+    self.disconnect();
+    const tag = document.createElement('script');
+    tag.src = 'media/stage.js';
+    tag.onload = mount;
+    document.head.append(tag);
+  }, { rootMargin: '500px' }).observe(stage);
+}
+
+// One sound at a time: a video that starts with its sound on pauses the others. The TV and the phone can run together while muted.
 const videos = [...document.querySelectorAll('video')];
+const onStage = Object.values(screens);
 for (const video of videos) {
-  video.addEventListener('play', () => videos.forEach(other => other !== video && other.pause()));
+  video.addEventListener('play', () => {
+    if (onStage.includes(video) && video.muted) return;
+    videos.forEach(v => v !== video && !(onStage.includes(video) && onStage.includes(v)) && v.pause());
+  });
 }
 
 const blocks = document.querySelectorAll('.intro > div > *, .strip, .reelhead, .reel li, .sheet h2, .sheet .meta, .shot, .method li, .cutfig, .contact .card');
