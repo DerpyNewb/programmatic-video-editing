@@ -297,7 +297,7 @@ The island is drawn from elevation data. Elevation: Terrain Tiles on AWS (Mapzen
 - "Ortigas Skyline sunset.jpg" by Ryomaandres, Public domain, from https://commons.wikimedia.org/wiki/File:Ortigas_Skyline_sunset.jpg
 - "Tony Tan Caktiong & Aquino 2016 (cropped).jpg" by Lauro Montellano Jr./ Malacañang Photo Bureau/PNA, Public domain, from https://commons.wikimedia.org/wiki/File:Tony_Tan_Caktiong_%26_Aquino_2016_(cropped).jpg
 - "Notification Chime" by hykenfreak, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), from https://freesound.org/people/hykenfreak/sounds/202029
-- "citystreet3.wav" by sagetyrtle, CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), from https://freesound.org/people/sagetyrtle/sounds/36734 (street sound of `media/demo-people.mp4`)
+- "citystreet3.wav" by sagetyrtle, CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), from https://freesound.org/people/sagetyrtle/sounds/36734
 - "Hamburg City Traffic Ambience" by Kinoton, CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), from https://freesound.org/people/Kinoton/sounds/352152
 - "Soft UI Button Click" by Jummit, CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), from https://freesound.org/people/Jummit/sounds/528561
 - "Resturant Ambience Tandoori.mp3" by digifishmusic, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), from https://freesound.org/people/digifishmusic/sounds/33392
