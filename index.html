@@ -1749,7 +1749,8 @@ function mount() {
   stage.querySelector('.view').append(bar);
   const calm = still || navigator.connection?.saveData;
   let resume = calm ? [] : scene3d.narrow ? ['tv'] : ['tv', 'phone'], seen = false;
-  new IntersectionObserver(([e]) => {
+  new IntersectionObserver(entries => {
+    const e = entries.at(-1);
     scene3d.run(e.isIntersecting);
     if (e.isIntersecting) resume.forEach(start);
     else if (seen) { resume = Object.keys(screens).filter(k => !screens[k].paused); resume.forEach(k => screens[k].pause()); }
