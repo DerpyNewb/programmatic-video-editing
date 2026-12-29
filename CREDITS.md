@@ -1,6 +1,6 @@
 # Credits
 
-Every clip, photo, picture, track and sound effect in the eighteen videos and the ten style demos, with its license. The three videos cut from footage also credit them at the end; the animated battles and company histories caption their photos on screen.
+Every clip, photo, picture, track and sound effect in the eighteen videos and the thirteen style demos, with its license. The three videos cut from footage also credit them at the end; the animated battles and company histories caption their photos on screen.
 
 ## The Great Pyramid in numbers (`media/giza.mp4`)
 
@@ -380,3 +380,13 @@ The island is drawn from elevation data. Elevation: Terrain Tiles on AWS (Mapzen
 - Elevation in the tabletop map: Terrain Tiles on AWS (Mapzen), https://registry.opendata.aws/terrain-tiles/ ; data courtesy of the U.S. Geological Survey and NOAA
 - Wood textures: Poly Haven, CC0, https://polyhaven.com/
 - Census counts in the city: https://en.wikipedia.org/wiki/Census_in_the_Philippines
+- `media/demo-cannae.mp4` uses the music of `media/demo-flat.mp4` and the elevation data of the tabletop map. Troop numbers and movements: Polybius, book 3, chapters 113 to 116, https://sourcebooks.web.fordham.edu/ancient/polybius-cannae.asp
+- "People screaming in agony when charging into battle" by florianreichelt, CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), from https://freesound.org/people/florianreichelt/sounds/563011 (crowd in `media/demo-cannae.mp4`)
+- "Drum Hit 2.wav" by robertmcdonald, CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), from https://freesound.org/people/robertmcdonald/sounds/139506 (drum in `media/demo-cannae.mp4`)
+- "Fire Crackling 02.wav" by kingsrow, CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), from https://freesound.org/people/kingsrow/sounds/181562 (fire in `media/demo-backups.mp4`)
+- "Swipe Whoosh" by qubodup, CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), from https://freesound.org/people/qubodup/sounds/60007 (camera move in `media/demo-backups.mp4`)
+- "Pop Click" by GameAudio, CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), from https://freesound.org/people/GameAudio/sounds/220175 (clicks in `media/demo-backups.mp4` and `media/demo-egg.mp4`)
+- "Deep Whoosh #1" by Kinoton, CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), from https://freesound.org/people/Kinoton/sounds/351256 (camera move in `media/demo-egg.mp4`)
+- The nine vertical versions (`media/demo-*-tall.mp4`) use the music, pictures and data of the wide demos they are named after. The voice in `media/demo-photo-tall.mp4` is Gemini text-to-speech
+- The voices in `media/demo-backups.mp4` and `media/demo-egg.mp4` are Gemini text-to-speech. The table in `media/demo-egg.mp4` uses a Poly Haven wood texture, CC0, and its other sounds are made in code
+- What the egg test shows: https://extension.usu.edu/answers/articles/how-can-i-tell-if-eggs-have-gone-bad

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yohann Mar Gayao, programmatic video editing</title>
-<meta name="description" content="Eighteen narrated explainers and ten 10-second style demos made by code: three explainers cut from real, openly licensed footage and fifteen animated in Blender and Unreal Engine, with graphics timed to the narration and no AI video.">
+<meta name="description" content="Eighteen narrated explainers and thirteen 10-second style demos made by code: three explainers cut from real, openly licensed footage and fifteen animated in Blender and Unreal Engine, with graphics timed to the narration and no AI video.">
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -175,7 +175,7 @@ code { font: 0.875rem/1.5 ui-monospace, Consolas, "Cascadia Mono", monospace; co
   .more { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 }
 
-/* the short style demos: no narration, so no storyboard */
+/* the short style demos, without a storyboard */
 .demos { border-top: 1px solid var(--line); padding: var(--gap) 0; scroll-margin-top: 16px; }
 .demos .meta { color: var(--muted); margin-top: 10px; max-width: 62ch; }
 .demos .meta a { color: var(--text); }
@@ -183,7 +183,7 @@ code { font: 0.875rem/1.5 ui-monospace, Consolas, "Cascadia Mono", monospace; co
 .view { position: relative; background: #101113; border-radius: 8px; overflow: hidden; }
 .view canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; }
 .plain { display: grid; grid-template-columns: minmax(0, 256fr) minmax(0, 81fr); gap: 16px; padding: 16px; }
-.demos .plain video.tall { aspect-ratio: 9 / 16; }
+.demos video.tall { aspect-ratio: 9 / 16; }
 .stage.live .view { aspect-ratio: 2 / 1; max-height: 80dvh; width: 100%; }
 .stage.live .plain { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
 .sides { position: absolute; left: 12px; bottom: 12px; display: flex; gap: 6px; }
@@ -211,7 +211,8 @@ code { font: 0.875rem/1.5 ui-monospace, Consolas, "Cascadia Mono", monospace; co
 .demos h3 { margin: 14px 0 6px; }
 .demos article p { max-width: 62ch; }
 .demos .credit { color: var(--muted); font-size: .95rem; margin-top: 6px; }
-@media (min-width: 760px) { .demos .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.demos article .tall { max-width: 420px; }
+@media (min-width: 760px) { .demos .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .demos .three { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 /* how they're made */
 .method { background: var(--field); padding: var(--gap) 0; }
@@ -265,7 +266,7 @@ footer p { max-width: 64ch; }
   <div class="wrap">
     <div class="intro">
       <div>
-        <p class="eyebrow">Eighteen narrated explainers and ten style demos</p>
+        <p class="eyebrow">Eighteen narrated explainers and thirteen style demos</p>
         <h1>Programmatic Video Editing</h1>
         <p class="lede">In the explainers, code places every cut and graphic on the narrator's words. Fifteen are animated in Blender and Unreal Engine, and three are cut from openly licensed footage. None of the video is AI-generated, and the narrators are Gemini text-to-speech voices.</p>
         <p class="who">Yohann Mar Gayao · <a href="mailto:yohanng500@gmail.com?subject=Programmatic%20video%20editing">yohanng500@gmail.com</a> · <a href="https://github.com/DerpyNewb">GitHub</a></p>
@@ -288,14 +289,43 @@ footer p { max-width: 64ch; }
   <section class="demos" id="demos" aria-labelledby="demos-title">
     <div class="wrap">
       <h2 id="demos-title">Style demos</h2>
-      <p class="meta">Ten looks, 10 seconds each, with music instead of narration. The first five were made as demos, and the other five are cut from the explainers further down. All of them play on the TV here, and the phone plays the vertical videos. <a href="#videos">Go to the eighteen explainers</a></p>
+      <p class="meta">Thirteen looks, 10 seconds each. Eight were made as demos, and the last five are cut from the explainers further down. The TV here plays the ten wide ones, and the phone plays the twelve that have a vertical version. <a href="#videos">Go to the eighteen explainers</a></p>
       <div class="stage" id="stage">
         <div class="view">
           <div class="plain">
             <video id="on-tv" controls muted preload="none" playsinline poster="media/demo-tabletop.jpg" width="1920" height="1080" aria-label="The video on the TV" src="media/demo-tabletop.mp4"></video>
-            <video id="on-phone" class="tall" controls muted preload="none" playsinline poster="media/bangkusay.jpg" width="1080" height="1920" aria-label="The video on the phone" src="media/bangkusay.mp4"></video>
+            <video id="on-phone" class="tall" controls muted preload="none" playsinline poster="media/demo-cannae.jpg" width="1080" height="1920" aria-label="The video on the phone" src="media/demo-cannae.mp4"></video>
           </div>
         </div>
+      </div>
+      <div class="grid three">
+        <article id="demo-cannae" aria-labelledby="demo-cannae-title">
+          <video class="tall" controls preload="none" playsinline poster="media/demo-cannae.jpg" width="1080" height="1920" aria-label="Roman and Carthaginian troops move across a map until the Romans are surrounded at Cannae">
+            <source src="media/demo-cannae.mp4" type="video/mp4">
+            <a href="media/demo-cannae.mp4">Open the video file</a>
+          </video>
+          <h3 id="demo-cannae-title">Battle from above</h3>
+          <p>Hannibal surrounds the Romans at Cannae, drawn in code with 126,000 marks on real terrain.</p>
+          <p class="credit">Troop numbers: <a href="https://sourcebooks.web.fordham.edu/ancient/polybius-cannae.asp">Polybius, book 3</a>. Music: <a href="https://freesound.org/people/code_box/sounds/521374">"Where is the enemy?!"</a> by code_box, CC0, trimmed.</p>
+        </article>
+        <article id="demo-backups" aria-labelledby="demo-backups-title">
+          <video class="tall" controls preload="none" playsinline poster="media/demo-backups.jpg" width="1080" height="1920" aria-label="Two box-shaped office workers talk in a server room, and the rack that holds the backups is on fire">
+            <source src="media/demo-backups.mp4" type="video/mp4">
+            <a href="media/demo-backups.mp4">Open the video file</a>
+          </video>
+          <h3 id="demo-backups-title">Box-character comedy</h3>
+          <p>A manager asks where the backups are, and finds out. The mouths follow the loudness of each voice.</p>
+          <p class="credit">Voices: Gemini text-to-speech. Fire sound: <a href="https://freesound.org/people/kingsrow/sounds/181562">"Fire Crackling 02"</a> by kingsrow, CC0, trimmed.</p>
+        </article>
+        <article id="demo-egg" aria-labelledby="demo-egg-title">
+          <video class="tall" controls preload="none" playsinline poster="media/demo-egg.jpg" width="1080" height="1920" aria-label="A brown egg sinks in a glass of water, a white one floats, and a cutaway shows the air pocket growing">
+            <source src="media/demo-egg.mp4" type="video/mp4">
+            <a href="media/demo-egg.mp4">Open the video file</a>
+          </video>
+          <h3 id="demo-egg-title">Kitchen tip</h3>
+          <p>A fresh egg sinks and an old one floats. Each word of the caption appears as the voice says it.</p>
+          <p class="credit">Voice: Gemini text-to-speech. The test shows <a href="https://extension.usu.edu/answers/articles/how-can-i-tell-if-eggs-have-gone-bad">how old an egg is</a>, and not whether it is safe to eat.</p>
+        </article>
       </div>
       <div class="grid">
         <article id="demo-tabletop" aria-labelledby="demo-tabletop-title">
@@ -306,6 +336,7 @@ footer p { max-width: 64ch; }
           <h3 id="demo-tabletop-title">Tabletop map</h3>
           <p>A paper map of Bataan rises into a cardboard model, and wooden blocks move across it.</p>
           <p class="credit">Music: <a href="https://freesound.org/people/tyops/sounds/440897">"Cinematic Crime Suspense"</a> by tyops, CC BY 4.0, trimmed. Elevation: Terrain Tiles on AWS (Mapzen), with data courtesy of the U.S. Geological Survey and NOAA.</p>
+          <p class="credit"><a class="upright" href="media/demo-tabletop-tall.mp4" aria-label="Watch the vertical version of Tabletop map">Watch the vertical version</a></p>
         </article>
         <article id="demo-collage" aria-labelledby="demo-collage-title">
           <video controls preload="none" playsinline poster="media/demo-collage.jpg" width="1920" height="1080" aria-label="A ship cut from an old map sails over paper waves, and the camera pulls back to show a toy theatre">
@@ -315,6 +346,7 @@ footer p { max-width: 64ch; }
           <h3 id="demo-collage-title">Paper collage</h3>
           <p>Magellan's ship Victoria sails over paper waves, and the camera pulls back to show a toy theatre.</p>
           <p class="credit">The ship and the backdrop are from <a href="https://commons.wikimedia.org/?curid=2061644">Abraham Ortelius's map of 1589</a>, public domain. Music: <a href="https://freesound.org/people/SoundFlakes/sounds/423499">"Epic_Heroic_Orchestral_Dramatic"</a> by SoundFlakes, CC BY 4.0, trimmed.</p>
+          <p class="credit"><a class="upright" href="media/demo-collage-tall.mp4" aria-label="Watch the vertical version of Paper collage">Watch the vertical version</a></p>
         </article>
         <article id="demo-product" aria-labelledby="demo-product-title">
           <video controls preload="none" playsinline poster="media/demo-product.jpg" width="1920" height="1080" aria-label="A wireless speaker comes apart into labelled parts, turns, and closes again">
@@ -324,6 +356,7 @@ footer p { max-width: 64ch; }
           <h3 id="demo-product-title">Exploded product</h3>
           <p>A wireless speaker comes apart, shows its labelled parts, and closes again. The product is made up.</p>
           <p class="credit">Music: <a href="https://freesound.org/people/tyops/sounds/588709">"Dramatic Action"</a> by tyops, CC BY 4.0, trimmed.</p>
+          <p class="credit"><a class="upright" href="media/demo-product-tall.mp4" aria-label="Watch the vertical version of Exploded product">Watch the vertical version</a></p>
         </article>
         <article id="demo-city" aria-labelledby="demo-city-title">
           <video controls preload="none" playsinline poster="media/demo-city.jpg" width="1920" height="1080" aria-label="Seven towers show the Philippine census population growing from 27.1 million in 1960 to 109.0 million in 2020">
@@ -333,6 +366,7 @@ footer p { max-width: 64ch; }
           <h3 id="demo-city-title">Data as a city</h3>
           <p>The Philippine population at each census year from 1960 to 2020, with one floor for each million people.</p>
           <p class="credit">Figures: <a href="https://en.wikipedia.org/wiki/Census_in_the_Philippines">Wikipedia's census table</a>. Music: <a href="https://commons.wikimedia.org/w/index.php?curid=200679461">"Epic Drone Shots 001"</a> by Sascha Ende, CC BY 4.0, trimmed.</p>
+          <p class="credit"><a class="upright" href="media/demo-city-tall.mp4" aria-label="Watch the vertical version of Data as a city">Watch the vertical version</a></p>
         </article>
         <article id="demo-photo" aria-labelledby="demo-photo-title">
           <video controls preload="none" playsinline poster="media/demo-photo.jpg" width="1920" height="1080" aria-label="A printed photo of a Jollibee opens into a 3D model of the same building, and the lights come on as evening falls">
@@ -341,7 +375,8 @@ footer p { max-width: 64ch; }
           </video>
           <h3 id="demo-photo-title">Photo into 3D</h3>
           <p>A printed photo of a Jollibee in Intramuros opens into a 3D model, and day turns to evening.</p>
-          <p class="credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Jollibee_in_Intramuros_(2026-01-15).jpg">Jollibee in Intramuros</a> by Wide Awake!, CC BY 4.0, levelled and cropped. Music: <a href="https://freesound.org/people/SoundFlakes/sounds/423499">"Epic_Heroic_Orchestral_Dramatic"</a> by SoundFlakes, CC BY 4.0, trimmed.</p>
+          <p class="credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Jollibee_in_Intramuros_(2026-01-15).jpg">Jollibee in Intramuros</a> by Wide Awake!, CC BY 4.0, levelled and cropped. Music: <a href="https://freesound.org/people/SoundFlakes/sounds/423499">"Epic_Heroic_Orchestral_Dramatic"</a> by SoundFlakes, CC BY 4.0, trimmed. The voice in the vertical version is Gemini text-to-speech.</p>
+          <p class="credit"><a class="upright" href="media/demo-photo-tall.mp4" aria-label="Watch the vertical version of Photo into 3D">Watch the vertical version</a></p>
         </article>
         <article id="demo-layers" aria-labelledby="demo-layers-title">
           <video controls preload="none" playsinline poster="media/demo-layers.jpg" width="1920" height="1080" aria-label="Three vertical videos side by side: a sunset over mountains, boats on a bay, and an island map, each drawn in layers">
@@ -351,6 +386,7 @@ footer p { max-width: 64ch; }
           <h3 id="demo-layers-title">Layered 2.5D</h3>
           <p>Flat pictures stand at different depths while the camera drifts past them. Three vertical battles play side by side.</p>
           <p class="credit">From <a href="#irisan">Irisan</a>, <a href="#bangkusay">Bangkusay Channel</a> and <a href="#corregidor">Corregidor</a>. Music: <a href="https://commons.wikimedia.org/w/index.php?curid=200679461">"Epic Drone Shots 001"</a> by Sascha Ende, CC BY 4.0, trimmed.</p>
+          <p class="credit"><a class="upright" href="media/demo-layers-tall.mp4" aria-label="Watch the vertical version of Layered 2.5D">Watch the vertical version</a></p>
         </article>
         <article id="demo-maps" aria-labelledby="demo-maps-title">
           <video controls preload="none" playsinline poster="media/demo-maps.jpg" width="1920" height="1080" aria-label="Three vertical videos side by side: the coast of Leyte, the volcanoes of Bataan, and the walled city of Manila, each in 3D">
@@ -360,6 +396,7 @@ footer p { max-width: 64ch; }
           <h3 id="demo-maps-title">3D battle maps</h3>
           <p>Fronts, routes and units move over real terrain and real city streets.</p>
           <p class="credit">From <a href="#leyte">Leyte</a>, <a href="#bataan">Bataan</a> and <a href="#manila">Manila</a>. Music: <a href="https://freesound.org/people/tyops/sounds/588709">"Dramatic Action"</a> by tyops, CC BY 4.0, trimmed.</p>
+          <p class="credit"><a class="upright" href="media/demo-maps-tall.mp4" aria-label="Watch the vertical version of 3D battle maps">Watch the vertical version</a></p>
         </article>
         <article id="demo-people" aria-labelledby="demo-people-title">
           <video controls preload="none" playsinline poster="media/demo-people.jpg" width="1920" height="1080" aria-label="Low-poly people in a street and a bank in 1852, a plaza in 1912, and a street in Makati today">
@@ -369,6 +406,7 @@ footer p { max-width: 64ch; }
           <h3 id="demo-people-title">Low-poly people</h3>
           <p>People built in code walk through Manila in 1852 and 1912, and through Makati today.</p>
           <p class="credit">From <a href="#bpi">the history of BPI</a>. Music: <a href="https://freesound.org/people/benpm/sounds/320603">"Ambient Piano Music #4"</a> by benpm, CC BY 4.0, trimmed.</p>
+          <p class="credit"><a class="upright" href="media/demo-people-tall.mp4" aria-label="Watch the vertical version of Low-poly people">Watch the vertical version</a></p>
         </article>
         <article id="demo-flat" aria-labelledby="demo-flat-title">
           <video controls preload="none" playsinline poster="media/demo-flat.jpg" width="1920" height="1080" aria-label="A timeline of Magellan's voyage, then a diagram of the landing at Mactan with one dot for every ten men">
@@ -378,6 +416,7 @@ footer p { max-width: 64ch; }
           <h3 id="demo-flat-title">Flat infographic</h3>
           <p>Dates, dots and old pictures explain a battle without any scenery.</p>
           <p class="credit">From <a href="#mactan">the Battle of Mactan</a>. Music: <a href="https://freesound.org/people/code_box/sounds/521374">"Where is the enemy?!"</a> by code_box, CC0, trimmed.</p>
+          <p class="credit"><a class="upright" href="media/demo-flat-tall.mp4" aria-label="Watch the vertical version of Flat infographic">Watch the vertical version</a></p>
         </article>
         <article id="demo-footage" aria-labelledby="demo-footage-title">
           <video controls preload="none" playsinline poster="media/demo-footage.jpg" width="1920" height="1080" aria-label="Clips of the pyramids at Giza with large numbers on screen: for more than 3,700 years, nobody built anything taller">
@@ -1647,15 +1686,14 @@ for (const sheet of document.querySelectorAll('.sheet')) {
 const stage = document.querySelector('#stage');
 const screens = { tv: document.querySelector('#on-tv'), phone: document.querySelector('#on-phone') };
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const linked = sel => [...document.querySelectorAll(sel)].map(a => ({
-  name: a.querySelector('.name').textContent, src: `media/${a.hash.slice(1)}.mp4`, poster: a.querySelector('img').getAttribute('src') }));
+const demos = sel => [...document.querySelectorAll(sel)].map(a => ({
+  name: a.querySelector('h3').textContent, src: a.querySelector('source').getAttribute('src'), poster: a.querySelector('video').getAttribute('poster') }));
+const upright = [...document.querySelectorAll('.demos .upright')].map(a => ({
+  name: a.closest('article').querySelector('h3').textContent, src: a.getAttribute('href'), poster: a.getAttribute('href').replace('.mp4', '.jpg') }));
 const lists = {
-  tv: [...document.querySelectorAll('.demos article')].map(a => ({
-    name: a.querySelector('h3').textContent, src: a.querySelector('source').getAttribute('src'), poster: a.querySelector('video').getAttribute('poster') })).concat(linked('.reel.wide a')),
-  phone: linked('.reel.tall a').concat([...document.querySelectorAll('.sheet .notes video.tall[poster*="-portrait"]')].map(v => ({
-    name: `${v.closest('.sheet').querySelector('h2').textContent}, the 9:16 cut`, src: v.querySelector('source').getAttribute('src'), poster: v.getAttribute('poster') }))),
+  tv: demos('.demos .grid:not(.three) article'),
+  phone: [...demos('.demos .three article'), ...upright],
 };
-lists.phone.sort((a, b) => (b.src === screens.phone.getAttribute('src')) - (a.src === screens.phone.getAttribute('src')));
 const at = { tv: 0, phone: 0 };
 const decks = {};
 let scene3d = null;

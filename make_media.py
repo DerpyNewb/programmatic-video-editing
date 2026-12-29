@@ -51,7 +51,7 @@ ALSO = {  # other cuts of a video, shown in its notes: key: (file, poster time i
     'pal-portrait': (ANIMATION / 'build' / 'pal_portrait_blender_vo.mp4', 12.5),
     'bpi-portrait': (ANIMATION / 'build' / 'bpi_portrait_blender_vo.mp4', 4.0),
 }
-DEMOS = {  # the 10-second style demos: key: (file, poster time in s). No narration, so no marks.
+DEMOS = {  # the 10-second style demos: key: (file, poster time in s). No storyboard, so no marks.
     'demo-tabletop': (ANIMATION / 'build' / 'style_demo.mp4', 5.6),
     'demo-collage': (ANIMATION / 'build' / 'demo_collage.mp4', 4.6),
     'demo-product': (ANIMATION / 'build' / 'demo_product.mp4', 6.2),
@@ -62,8 +62,20 @@ DEMOS = {  # the 10-second style demos: key: (file, poster time in s). No narrat
     'demo-people': (ANIMATION / 'build' / 'demo_people.mp4', 1.2),
     'demo-flat': (ANIMATION / 'build' / 'demo_flat.mp4', 7.2),
     'demo-footage': (ANIMATION / 'build' / 'demo_footage.mp4', 5.0),
+    'demo-cannae': (ANIMATION / 'build' / 'reel_cannae.mp4', 8.6),
+    'demo-backups': (ANIMATION / 'build' / 'reel_backups.mp4', 6.75),
+    'demo-egg': (ANIMATION / 'build' / 'reel_egg.mp4', 6.05),
+    'demo-tabletop-tall': (ANIMATION / 'build' / 'demo_tabletop_portrait.mp4', 5.6),
+    'demo-collage-tall': (ANIMATION / 'build' / 'demo_collage_portrait.mp4', 4.6),
+    'demo-product-tall': (ANIMATION / 'build' / 'demo_product_portrait.mp4', 6.2),
+    'demo-city-tall': (ANIMATION / 'build' / 'demo_city_portrait.mp4', 7.85),
+    'demo-photo-tall': (ANIMATION / 'build' / 'demo_photo_portrait.mp4', 8.2),
+    'demo-layers-tall': (ANIMATION / 'build' / 'demo_layers_portrait.mp4', 2.4),
+    'demo-maps-tall': (ANIMATION / 'build' / 'demo_maps_portrait.mp4', 2.8),
+    'demo-people-tall': (ANIMATION / 'build' / 'demo_people_portrait.mp4', 1.6),
+    'demo-flat-tall': (ANIMATION / 'build' / 'demo_flat_portrait.mp4', 7.5),
 }
-CRF = {'sm': 30, 'jollibee': 30, 'sm-portrait': 30, 'jollibee-portrait': 30, 'pal': 30, 'pal-portrait': 30, 'bpi': 30, 'bpi-portrait': 30}  # whole cities in 3D compress poorly; at 24 these passed GitHub's 100 MB file limit
+CRF = {'sm': 30, 'jollibee': 30, 'sm-portrait': 30, 'jollibee-portrait': 30, 'pal': 30, 'pal-portrait': 30, 'bpi': 30, 'bpi-portrait': 30, 'demo-cannae': 30}  # whole cities in 3D compress poorly; at 24 these passed GitHub's 100 MB file limit
 NUMBERS = {'two': '2', 'five': '5'}  # Whisper spells some numbers out
 
 
